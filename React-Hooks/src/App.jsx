@@ -1,35 +1,63 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import usePrevious from "./usePrevious";
+import useDebouncedState from "./useDebouncedState";
+import useTypewriter from "./useTypewriter";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  // usePrevious demo
+  const [count, setCount] = useState(0);
+  const prevCount = usePrevious(count);
+
+  // useDebouncedState demo
+  const [debouncedValue, setDebounced] = useDebouncedState("", 500);
+
+  // useTypewriter demo
+  const [text, setText] = useState("Assignment 4: React Hooks");
+  const typedText = useTypewriter(text, 100);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div style={{ padding: "20px" }}>
+      <h1 className="hero-title">{typedText}</h1>
 
-export default App
+      {/* ------------------- usePrevious ------------------- */}
+      <section className="section">
+        <h2>usePrevious</h2>
+        <p>Current: {count}</p>
+        <p>Previous: {prevCount ?? "None yet"}</p>
+
+        <button onClick={() => setCount(count + 1)}>Increase</button>
+      </section>
+
+      <hr />
+
+      {/* ------------------- useDebouncedState ------------------- */}
+      <section className="section">
+        <h2>useDebouncedState</h2>
+
+        <input
+          type="text"
+          placeholder="Type something..."
+          onChange={(e) => setDebounced(e.target.value)}
+        />
+
+        <p>Debounced Output: {debouncedValue}</p>
+      </section>
+
+      <hr />
+
+      {/* ------------------- useTypewriter ------------------- */}
+      <section className="section">
+        <h2>useTypewriter</h2>
+
+        <input
+          type="text"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+
+        <p>Typed Output: {typedText}</p>
+      </section>
+    </div>
+  );
+}
